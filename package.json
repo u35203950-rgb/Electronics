@@ -1,0 +1,14 @@
+{
+  "name": "hashir-electronics",
+  "version": "1.0.0",
+  "description": "Full-featured Hashir Electronics website with integrated live code and content editor suite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

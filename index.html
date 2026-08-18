@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hashir Electronics | Premium Tech Store & Studio</title>
+    <!-- Font Awesome Icons & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Ambient Glow & Cyber Grid Backdrop -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-grid-mesh"></div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar" id="announcementBar">
+        <div class="announcement-content">
+            <span class="pill-tag"><i class="fa-solid fa-bolt"></i> LIMITED OFFER</span>
+            <span id="announcementText">Get 15% OFF on all premium tech devices! Use code: <strong>HASHIR15</strong></span>
+        </div>
+        <button class="icon-btn-sm" id="closeAnnouncement" title="Close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Brand Logo -->
+            <a href="#" class="brand-logo" id="logoLink">
+                <div class="logo-mark"><i class="fa-solid fa-microchip"></i></div>
+                <div class="logo-text">
+                    <span class="brand-name">HASHIR</span>
+                    <span class="brand-sub">ELECTRONICS</span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search laptops, smartphones, audio... (Ctrl + K)" autocomplete="off">
+                <span class="search-shortcut">⌘K</span>
+                <button class="clear-search-btn" id="clearSearch" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <!-- View Mode Switcher -->
+            <div class="view-switcher">
+                <button class="switch-btn active" id="btnStoreView" onclick="switchMainView('store')">
+                    <i class="fa-solid fa-store"></i> Storefront
+                </button>
+                <button class="switch-btn" id="btnEditorView" onclick="switchMainView('editor')">
+                    <i class="fa-solid fa-sliders"></i> Editor Studio
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="header-actions">
+                <button class="action-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+
+                <button class="action-btn" id="compareBtn" onclick="openCompareModal()" title="Compare Products">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span class="action-badge" id="compareBadge">0</span>
+                </button>
+
+                <button class="action-btn" id="wishlistBtn" onclick="openWishlistModal()" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="action-badge" id="wishlistBadge">0</span>
+                </button>
+
+                <button class="cart-btn" id="cartTriggerBtn" onclick="toggleCartDrawer()">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cartBadge">0 items</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sub Navigation Bar -->
+        <nav class="sub-nav">
+            <div class="sub-nav-container">
+                <ul class="nav-links" id="navCategories">
+                    <li class="nav-item active" data-category="all"><a href="javascript:void(0)"><i class="fa-solid fa-border-all"></i> All Products</a></li>
+                    <li class="nav-item" data-category="laptops"><a href="javascript:void(0)"><i class="fa-solid fa-laptop"></i> Laptops & PCs</a></li>
+                    <li class="nav-item" data-category="smartphones"><a href="javascript:void(0)"><i class="fa-solid fa-mobile-screen-button"></i> Smartphones</a></li>
+                    <li class="nav-item" data-category="audio"><a href="javascript:void(0)"><i class="fa-solid fa-headphones"></i> Audio & Sound</a></li>
+                    <li class="nav-item" data-category="accessories"><a href="javascript:void(0)"><i class="fa-solid fa-keyboard"></i> Accessories</a></li>
+                    <li class="nav-item" data-category="smarthome"><a href="javascript:void(0)"><i class="fa-solid fa-house-signal"></i> Smart Home</a></li>
+                </ul>
+                <div class="nav-meta">
+                    <span><i class="fa-solid fa-truck-fast"></i> Express Delivery</span>
+                    <span><i class="fa-solid fa-shield-halved"></i> Official Warranty</span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- STOREFRONT VIEW -->
+    <main class="main-content" id="storefrontContainer">
+        
+        <!-- Apple/Vercel Dual-Column Hero Section with Interactive Gadget Showcase -->
+        <section class="hero-section" id="heroSection">
+            <div class="hero-left-column">
+                <div class="hero-pill" id="heroBadge">ENGINEERED FOR PERFORMANCE</div>
+                <h1 class="hero-title" id="heroTitle">Next-Generation Electronics & Tech</h1>
+                <p class="hero-subtitle" id="heroSubtitle">Discover high-performance laptops, flagship smartphones, studio audio equipment, and smart accessories crafted for power users.</p>
+                
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="scrollToCatalog()">
+                        Explore Catalog <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="switchMainView('editor')">
+                        Open Editor Studio <i class="fa-solid fa-sliders"></i>
+                    </button>
+                </div>
+
+                <div class="hero-metrics">
+                    <div class="metric-item">
+                        <span class="metric-val">100%</span>
+                        <span class="metric-lbl">Authentic Hardware</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-val">4.9 ★</span>
+                        <span class="metric-lbl">User Satisfaction</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-val">24/7</span>
+                        <span class="metric-lbl">Priority Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Right Column: Interactive Floating Gadget Showcase Carousel -->
+            <div class="hero-right-column">
+                <div class="hero-showcase-widget" id="heroShowcaseWidget">
+                    <!-- Dynamically populated hero showcase card -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section -->
+        <section class="catalog-section" id="catalogSection">
+            <!-- Filter & Toolbar Card -->
+            <div class="toolbar-card">
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="categoryFilter"><i class="fa-solid fa-filter"></i> Category</label>
+                        <select id="categoryFilter" onchange="applyFilters()">
+                            <option value="all">All Categories</option>
+                            <option value="laptops">Laptops & PCs</option>
+                            <option value="smartphones">Smartphones</option>
+                            <option value="audio">Audio & Headphones</option>
+                            <option value="accessories">Gaming Accessories</option>
+                            <option value="smarthome">Smart Home</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="priceRange"><i class="fa-solid fa-dollar-sign"></i> Max Price: $<span id="priceVal">3000</span></label>
+                        <input type="range" id="priceRange" min="50" max="3000" step="50" value="3000" oninput="updatePriceLabel(this.value)" onchange="applyFilters()">
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="sortSelect"><i class="fa-solid fa-arrow-down-short-wide"></i> Sort By</label>
+                        <select id="sortSelect" onchange="applyFilters()">
+                            <option value="featured">Featured First</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                            <option value="name">Alphabetical</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="toolbar-actions">
+                    <button class="btn btn-ghost btn-sm" onclick="resetFilters()">
+                        <i class="fa-solid fa-rotate"></i> Reset Filters
+                    </button>
+                    <div class="view-toggle">
+                        <button class="icon-toggle active" id="viewGridBtn" onclick="setCatalogLayout('grid')" title="Grid View"><i class="fa-solid fa-border-all"></i></button>
+                        <button class="icon-toggle" id="viewListBtn" onclick="setCatalogLayout('list')" title="List View"><i class="fa-solid fa-list"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status Count -->
+            <div class="catalog-status">
+                <span class="status-count" id="productCount">Showing 0 products</span>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <!-- Feature Showcase Grid -->
+        <section class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                <h3>Express Shipping</h3>
+                <p>Free priority delivery on all orders over $150 worldwide.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>2-Year Warranty</h3>
+                <p>Full official manufacturer protection on every hardware purchase.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>24/7 Expert Help</h3>
+                <p>Dedicated technical engineers available around the clock.</p>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                <h3>30-Day Money Back</h3>
+                <p>Seamless return policy with immediate refund processing.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- EDITOR STUDIO VIEW -->
+    <main class="main-content" id="editorStudioContainer" style="display: none;">
+        <div class="editor-banner">
+            <div>
+                <h2><i class="fa-solid fa-sliders"></i> Hashir Studio & CMS</h2>
+                <p>Manage product inventory, edit live homepage content, and compose real-time custom CSS/JS code.</p>
+            </div>
+            <div class="editor-banner-actions">
+                <button class="btn btn-secondary btn-sm" onclick="exportStoreData()"><i class="fa-solid fa-download"></i> Export JSON</button>
+                <button class="btn btn-primary btn-sm" onclick="restoreDefaultData()"><i class="fa-solid fa-arrows-rotate"></i> Reset Store</button>
+            </div>
+        </div>
+
+        <!-- Editor Tabs -->
+        <div class="editor-tabs">
+            <button class="editor-tab-btn active" onclick="switchEditorTab('productEditor')">
+                <i class="fa-solid fa-boxes-stacked"></i> Inventory Manager
+            </button>
+            <button class="editor-tab-btn" onclick="switchEditorTab('bannerEditor')">
+                <i class="fa-solid fa-heading"></i> Banner Customizer
+            </button>
+            <button class="editor-tab-btn" onclick="switchEditorTab('codeEditor')">
+                <i class="fa-solid fa-code"></i> Live Code IDE Studio
+            </button>
+        </div>
+
+        <!-- TAB 1: Product Inventory Manager -->
+        <div class="editor-tab-content active" id="tabProductEditor">
+            <div class="editor-grid">
+                <!-- Add / Edit Form -->
+                <div class="editor-card">
+                    <h3 id="formTitle"><i class="fa-solid fa-plus-circle"></i> Add New Product</h3>
+                    <form id="productForm" onsubmit="handleProductFormSubmit(event)">
+                        <input type="hidden" id="editProductId" value="">
+                        
+                        <div class="form-group">
+                            <label for="prodTitle">Product Title *</label>
+                            <input type="text" id="prodTitle" required placeholder="e.g. UltraBook Pro 16 AI">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prodCategory">Category *</label>
+                                <select id="prodCategory" required>
+                                    <option value="laptops">Laptops & PCs</option>
+                                    <option value="smartphones">Smartphones</option>
+                                    <option value="audio">Audio & Sound</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="smarthome">Smart Home</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="prodPrice">Price ($) *</label>
+                                <input type="number" id="prodPrice" step="0.01" required placeholder="1299.99">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="prodOldPrice">Original Price ($)</label>
+                                <input type="number" id="prodOldPrice" step="0.01" placeholder="1499.99">
+                            </div>
+                            <div class="form-group">
+                                <label for="prodStock">Stock Status *</label>
+                                <select id="prodStock">
+                                    <option value="In Stock">In Stock</option>
+                                    <option value="Low Stock">Low Stock</option>
+                                    <option value="Pre-Order">Pre-Order</option>
+                                    <option value="Out of Stock">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodImage">Image URL *</label>
+                            <input type="url" id="prodImage" required placeholder="https://images.unsplash.com/photo-...">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodSpecs">Key Specifications (Comma separated)</label>
+                            <input type="text" id="prodSpecs" placeholder="M3 Max Chip, 32GB RAM, 1TB SSD">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prodDescription">Description</label>
+                            <textarea id="prodDescription" rows="3" placeholder="Product details and description..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="saveProdBtn"><i class="fa-solid fa-floppy-disk"></i> Save Product</button>
+                            <button type="button" class="btn btn-ghost" onclick="resetProductForm()"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Product Inventory Table -->
+                <div class="editor-card">
+                    <h3><i class="fa-solid fa-list-check"></i> Inventory Database (<span id="inventoryCount">0</span>)</h3>
+                    <div class="table-wrapper">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: Banner Content Editor -->
+        <div class="editor-tab-content" id="tabBannerEditor">
+            <div class="editor-grid">
+                <div class="editor-card">
+                    <h3><i class="fa-solid fa-pen-to-square"></i> Homepage Content Customizer</h3>
+                    <form id="bannerForm" onsubmit="handleBannerFormSubmit(event)">
+                        
+                        <div class="form-group">
+                            <label for="inputAnnouncement">Top Announcement Bar</label>
+                            <input type="text" id="inputAnnouncement" value="Get 15% OFF on all premium tech devices! Use code: HASHIR15">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputHeroBadge">Hero Badge Label</label>
+                            <input type="text" id="inputHeroBadge" value="ENGINEERED FOR PERFORMANCE">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputHeroTitle">Hero Headline</label>
+                            <input type="text" id="inputHeroTitle" value="Next-Generation Electronics & Tech">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inputHeroSubtitle">Hero Subtitle</label>
+                            <textarea id="inputHeroSubtitle" rows="3">Discover high-performance laptops, flagship smartphones, studio audio equipment, and smart accessories crafted for power users.</textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-circle-check"></i> Apply Banner Changes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="editor-card">
+                    <h3><i class="fa-solid fa-eye"></i> Live Content Preview</h3>
+                    <div class="preview-box">
+                        <div class="preview-announcement-box" id="previewAnnouncementBox">
+                            Get 15% OFF on all premium tech devices! Use code: HASHIR15
+                        </div>
+                        <div class="preview-hero-box">
+                            <span class="hero-pill" id="previewHeroBadge">ENGINEERED FOR PERFORMANCE</span>
+                            <h2 id="previewHeroTitle">Next-Generation Electronics & Tech</h2>
+                            <p id="previewHeroSubtitle">Discover high-performance laptops, flagship smartphones, studio audio equipment, and smart accessories crafted for power users.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 3: Live Code IDE Studio -->
+        <div class="editor-tab-content" id="tabCodeEditor">
+            <div class="code-editor-card">
+                <div class="code-editor-header">
+                    <div class="code-tab-selectors">
+                        <button class="code-tab active" onclick="switchCodeLanguage('css')"><i class="fa-brands fa-css3-alt"></i> Custom CSS</button>
+                        <button class="code-tab" onclick="switchCodeLanguage('html')"><i class="fa-brands fa-html5"></i> HTML Playground</button>
+                        <button class="code-tab" onclick="switchCodeLanguage('js')"><i class="fa-brands fa-js"></i> JS Script</button>
+                    </div>
+                    <div class="code-actions">
+                        <button class="btn btn-primary btn-sm" onclick="runLiveCode()"><i class="fa-solid fa-play"></i> Run Code</button>
+                        <button class="btn btn-ghost btn-sm" onclick="clearLiveCode()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                    </div>
+                </div>
+
+                <div class="code-editor-split">
+                    <div class="code-pane">
+                        <div class="pane-title"><span id="codeLangLabel">Custom CSS Editor</span> (Live Injector)</div>
+                        <textarea id="codeTextarea" spellcheck="false" placeholder="Enter custom CSS rules to customize website styling..."></textarea>
+                    </div>
+
+                    <div class="preview-pane">
+                        <div class="pane-title">Live Preview Window</div>
+                        <iframe id="livePreviewIframe" class="code-iframe" title="Live Preview"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-card modal-lg">
+            <button class="modal-close" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="product-detail-layout" id="modalProductContent"></div>
+        </div>
+    </div>
+
+    <!-- WISHLIST MODAL -->
+    <div class="modal-overlay" id="wishlistModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-heart text-danger"></i> Saved Wishlist</h3>
+                <button class="modal-close" onclick="closeWishlistModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="wishlistBody"></div>
+        </div>
+    </div>
+
+    <!-- COMPARISON MODAL -->
+    <div class="modal-overlay" id="compareModal">
+        <div class="modal-card modal-xl">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-code-compare text-primary"></i> Product Comparison Matrix</h3>
+                <button class="modal-close" onclick="closeCompareModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" id="compareBody"></div>
+        </div>
+    </div>
+
+    <!-- CART DRAWER -->
+    <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCartDrawer()"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping"></i> Shopping Cart (<span id="cartDrawerCount">0</span>)</h3>
+            <button class="icon-btn-sm" onclick="toggleCartDrawer()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-items-wrapper" id="cartItemsList"></div>
+
+        <div class="cart-footer">
+            <div class="promo-box">
+                <input type="text" id="promoInput" placeholder="Promo code (e.g. HASHIR15)">
+                <button class="btn btn-secondary btn-sm" onclick="applyPromoCode()">Apply</button>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0.00</span>
+                </div>
+                <div class="summary-row" id="discountRow" style="display: none;">
+                    <span>Discount (15% OFF)</span>
+                    <span class="text-success" id="cartDiscount">-$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Estimated Tax (5%)</span>
+                    <span id="cartTax">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span id="cartShipping">FREE</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total Amount</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" id="checkoutBtn" onclick="openCheckoutModal()">
+                Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-card modal-md">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-credit-card text-success"></i> Express Checkout</h3>
+                <button class="modal-close" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm" onsubmit="handleCheckoutSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name *</label>
+                            <input type="text" required value="Hashir">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name *</label>
+                            <input type="text" required value="Khan">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" required value="hashir@electronics.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Shipping Address *</label>
+                        <input type="text" required value="123 Tech Avenue, Electronics Plaza, Suite 400">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Payment Method</label>
+                            <select>
+                                <option>Credit / Debit Card</option>
+                                <option>PayPal Express</option>
+                                <option>Apple Pay</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" value="•••• •••• •••• 4242">
+                        </div>
+                    </div>
+
+                    <div class="checkout-summary-box">
+                        <div class="summary-row total-row">
+                            <span>Final Pay Amount:</span>
+                            <span id="checkoutTotalVal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-block btn-lg">
+                        <i class="fa-solid fa-lock"></i> Complete Order & Get Invoice
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- INVOICE SUCCESS MODAL -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="modal-card">
+            <div class="invoice-container" id="invoicePrintArea">
+                <div class="invoice-header">
+                    <div>
+                        <h2>HASHIR ELECTRONICS</h2>
+                        <p>Official Purchase Receipt</p>
+                    </div>
+                    <div class="invoice-meta">
+                        <p><strong>Order #:</strong> <span id="invNumber">HE-98231</span></p>
+                        <p><strong>Date:</strong> <span id="invDate">2026-08-18</span></p>
+                    </div>
+                </div>
+                <hr>
+                <div class="invoice-customer">
+                    <p><strong>Customer:</strong> Hashir Khan</p>
+                    <p><strong>Payment Status:</strong> <span class="badge-success">PAID</span></p>
+                </div>
+                <div class="invoice-table-wrapper">
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="invoice-total">
+                    <h4>Total Paid: <span id="invoiceTotalVal">$0.00</span></h4>
+                </div>
+                <div class="invoice-footer">
+                    <p>Thank you for shopping with Hashir Electronics!</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="window.print()"><i class="fa-solid fa-print"></i> Print Invoice</button>
+                <button class="btn btn-ghost" onclick="closeInvoiceModal()"><i class="fa-solid fa-xmark"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINERS -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
